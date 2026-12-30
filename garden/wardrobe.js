@@ -124,7 +124,7 @@ export function makeAvatar(p,{scene,group,shadow,box,ball,cyl,mesh,label,self}){
  if(s.bag===3){cyl(g,item,0,1.077,0,.427,.154);box(g,item,.149,.871,.34,.166,.439,.077,.036).rotation.z=.34}
  root.traverse(o=>{if(o.isMesh)o.castShadow=false})
  const tag=label?.(new T.Vector3(),' ',null,self?'self':'peer')
- return {root,g,legs,arms,tag,role:p.role,key:JSON.stringify(p.style),dispose(){root.removeFromParent();owned.forEach(m=>m.dispose())}}
+ return {root,g,head,legs,arms,tag,role:p.role,key:JSON.stringify(p.style),dispose(){root.removeFromParent();owned.forEach(m=>m.dispose())}}
 }
 export function dresser(api){
  const modal=document.createElement('dialog')
@@ -151,10 +151,67 @@ export function dresser(api){
   renderer.setSize(w,h,false);preview.root.rotation.y=turn;renderer.render(scene,camera)
  }
  new ResizeObserver(draw).observe(canvas)
+ // Render the option tiles with the same camera lighting, meshes and materials as the full preview.
+ const tileScene=new T.Scene(),tileCamera=new T.OrthographicCamera(-1,1,1,-1,.01,30)
+ tileScene.add(light.clone(),scene.children[0].clone())
+ const bodyKeys=new Set(['outfit','bag'])
+ function variant(key,value){
+  const s={...style,[key]:value}
+  // Uncover the selected feature without changing the actual outfit.
+  if(key==='hair')s.hat=0
+  if(['face','mouth','cheeks'].includes(key))s.glasses=0
+  if(key==='outfit')s.bag=0
+  return s
+ }
+ let frame=0
+ function scheduleTiles(){
+  if(!frame)frame=requestAnimationFrame(paintTiles)
+ }
+ function paintTiles(){
+  frame=0
+  if(!modal.open||!preview)return
+  const tiles=$('#options').querySelectorAll('canvas')
+  if(!tiles.length)return
+  const size=Math.min(192,canvas.width,canvas.height)
+  if(!size)return
+  const ratio=renderer.getPixelRatio(),side=size/ratio
+  renderer.setScissorTest(true)
+  renderer.setScissor(0,0,side,side)
+  renderer.setViewport(0,0,side,side)
+  try{
+   for(const tile of tiles){
+    const key=tile.dataset.key,value=Number(tile.parentElement.dataset.val)
+    const s=variant(key,value)
+    const signature=JSON.stringify(s)
+    if(tile.dataset.rendered===signature)continue
+    const model=makeAvatar({role:$('#role').value,style:s},{...api,scene:tileScene})
+    try{
+     const body=bodyKeys.has(key),face=['face','cheeks','mouth','glasses'].includes(key)
+     if(body)model.head.visible=false
+     else for(const child of model.g.children)child.visible=child===model.head
+     const radius=body ? .68 : face ? .72 : key==='hat' ? 1.07 : .99
+     const center=body ? .603 : face ? 1.595 : key==='hat' ? 2.079 : 1.929
+     tileCamera.left=-radius;tileCamera.right=radius;tileCamera.top=radius;tileCamera.bottom=-radius
+     tileCamera.position.set(0,center,6)
+     tileCamera.updateProjectionMatrix()
+     model.root.rotation.y=key==='bag'&&value===2?Math.PI-.45:key==='hair'?-.24:body?-.12:0
+     renderer.render(tileScene,tileCamera)
+     const ctx=tile.getContext('2d')
+     ctx.clearRect(0,0,tile.width,tile.height)
+     ctx.drawImage(canvas,0,canvas.height-size,size,size,0,0,tile.width,tile.height)
+     tile.dataset.rendered=signature
+    }finally{model.dispose()}
+   }
+  }finally{
+   renderer.setScissorTest(false)
+   renderer.setViewport(0,0,canvas.clientWidth,canvas.clientHeight)
+   draw()
+  }
+ }
  function refresh(){
   preview?.dispose()
   preview=makeAvatar({role:$('#role').value,style},{...api,scene})
-  draw()
+  draw();scheduleTiles()
  }
  canvas.onpointerdown=e=>{drag=[e.clientX,turn];canvas.setPointerCapture(e.pointerId)}
  canvas.onpointermove=e=>{if(drag){turn=drag[1]+(e.clientX-drag[0])*.018;draw()}}
@@ -175,6 +232,8 @@ export function dresser(api){
    h.textContent=names[key];area.append(h,row)
    const list=options[key],palette=key==='skin'?skins:colors
    row.className=list?'picks':'swatches'
+   if(list)row.style.setProperty('--cols',key==='face'?5:key==='outfit'?3:Math.min(4,list.length))
+   row.setAttribute('role','group');row.setAttribute('aria-label',names[key])
    function select(value){
     style[key]=value
     for(const b of row.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.val===String(value))
@@ -184,7 +243,11 @@ export function dresser(api){
    ;(list||palette).forEach((text,i)=>{
     const value=list?i:text,b=document.createElement('button')
     b.dataset.val=value;b.setAttribute('aria-pressed',style[key]===value)
-    if(list)b.textContent=text
+    if(list){
+     const tile=document.createElement('canvas'),caption=document.createElement('span')
+     tile.width=tile.height=176;tile.dataset.key=key;tile.setAttribute('aria-hidden','true')
+     caption.textContent=text;b.append(tile,caption)
+    }
     else{b.style.backgroundColor=text;b.setAttribute('aria-label',names[key]+' '+text)}
     b.onclick=()=>select(value);row.append(b)
    })
@@ -194,7 +257,7 @@ export function dresser(api){
     picker.oninput=()=>select(picker.value);row.append(picker)
    }
   }
-  area.scrollTop=scroll
+  area.scrollTop=scroll;scheduleTiles()
  }
  $('#mix').onclick=()=>{
   for(const key in style){

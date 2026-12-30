@@ -40,6 +40,12 @@ export function makeAvatar(p,{scene,group,shadow,box,ball,cyl,mesh,label,self}){
   if(s.face===1||s.face===2&&i===1||s.face===4){
    const y=s.face===4?-.13:-.04
    line(head,eye,[[i*.137,-.093,.574],[i*.207,y,.558],[i*.277,-.093,.522]],.017)
+  }else if(s.face===0){
+   const pupil=group(head,i*.207,-.073,.554)
+   pupil.rotation.y=i*.32
+   ball(pupil,eye,0,0,0,.094,.091,.036)
+   ball(pupil,0xffffff,-.026,.031,.033,.024)
+   ball(pupil,cream,.027,-.031,.033,.011)
   }else{
    const big=s.face===3
    ball(head,eye,i*.207,-.082,.551,big?.075:.056,big?.088:.078,.032)

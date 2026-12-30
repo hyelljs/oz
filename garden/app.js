@@ -1,4 +1,4 @@
-import {makeAvatar,dresser} from './wardrobe.js?v=3'
+import {makeAvatar,dresser} from './wardrobe.js?v=4'
 import {serverURL} from './server-config.js?v=pages1'
 const onPages=location.hostname.endsWith('.github.io')
 let backend=location.origin

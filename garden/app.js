@@ -1,4 +1,4 @@
-import {makeAvatar,dresser} from './wardrobe.js?v=2'
+import {makeAvatar,dresser} from './wardrobe.js?v=3'
 import {serverURL} from './server-config.js?v=pages1'
 const onPages=location.hostname.endsWith('.github.io')
 let backend=location.origin
@@ -395,7 +395,7 @@ function animate(now){
  }
  if(online&&!pending&&dirty&&now-lastSend>60&&mine()&&(!room||room===16)){send({x:pos.x,z:pos.z,a});dirty=false;lastSend=now}
  for(let p of players){
- let v=people.get(p.id),seat=desks[p.room],self=p.id===me,goal=seat?new V(seat.x,0,seat.z+p.side*1.18):self?pos:new V(p.x,0,p.z)
+ let v=people.get(p.id),seat=desks[p.room],self=p.id===me,goal=seat?new V(seat.x,0,seat.z+p.side*.962):self?pos:new V(p.x,0,p.z)
  if(!self&&!room&&!p.room&&goal.distanceTo(pos)<.85){
  let rank=players.filter(q=>q.id!==me&&!q.room&&Math.hypot(q.x-pos.x,q.z-pos.z)<.85).findIndex(q=>q.id===p.id)
  goal.x+=(rank%2?1:-1)*1.82;goal.z-=Math.floor(rank/2)*1.25
@@ -405,8 +405,15 @@ function animate(now){
  let moving=self?walking:v.root.position.distanceTo(goal)>.07
  v.root.position.lerp(goal,self||seat||!v.ready?1:Math.min(1,dt*13));v.ready=true
  v.root.rotation.y=seat?(p.side===1?pi:0):self?a:p.a
- v.g.position.y=seat?.455:moving?.042*Math.abs(Math.sin(now*.012)):.012*Math.sin(now*.003)
- v.legs.forEach((l,i)=>{let swing=moving?Math.sin(now*.015+i*pi)*.64:0;l.rotation.x=seat?-1.4:swing;v.arms[i].rotation.x=seat?-1.06:-swing*.72;v.arms[i].rotation.z=(i?1:-1)*.17})
+ v.g.position.y=seat?.49:moving?.042*Math.abs(Math.sin(now*.012)):.012*Math.sin(now*.003)
+ v.legs.forEach((l,i)=>{
+  const swing=moving&&!seat?Math.sin(now*.015+i*pi):0
+  l.rotation.x=seat?-1.56:swing*.55
+  l.userData.knee.position.y=seat?-.238:-.165
+  l.userData.knee.rotation.x=seat?1.42:Math.max(0,swing)*.32
+  v.arms[i].rotation.x=seat?-1.02:-swing*.4
+  v.arms[i].rotation.z=(i?1:-1)*(seat?.025:.069)
+ })
  v.tag.pos.copy(v.root.position);v.tag.pos.y=(seat?3.36:2.95)+(p.style?.hat===3?.39:p.style?.hair===5||[5,6].includes(p.style?.hat)?.21:0)
  }
  let t=desks[room],focus=t?new V(t.x,1.36,t.z):pos.clone().setY(1.51),dist=(t?6.1:5.65)*zoom

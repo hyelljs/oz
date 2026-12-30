@@ -1,3 +1,4 @@
+import {RoundedBoxGeometry} from './rounded.js'
 import * as T from './three.module.min.js'
 const $=s=>document.querySelector(s)
 const options={
@@ -61,14 +62,30 @@ export function makeAvatar(p,{scene,group,shadow,box,ball,cyl,mesh,label,self}){
    if(s.glasses===2)ball(head,0x25384b,i*.208,-.077,.603,.152,.152,.022)
    line(head,dark,[[i*.36,-.068,.603],[i*.507,-.045,.32],[i*.548,-.052,.06]],.013)
   }
-  const leg=group(g,i*.183,.485,0);legs.push(leg)
-  ball(leg,pants,0,-.115,0,.174,.223,.174)
-  box(leg,shoes,0,-.335,.043,.339,.28,.45,.132)
-  box(leg,0xeab677,0,-.43,.044,.34,.082,.44,.041)
-  const arm=group(g,i*.36,1.016,0);arms.push(arm)
-  ball(arm,coat,0,-.159,0,.154,.253,.17)
-  cyl(arm,cream,0,-.319,0,.133,.071)
-  ball(arm,skin,0,-.399,.012,.127,.136,.124)
+  const leg=group(g,i*.146,.492,0)
+  legs.push(leg)
+  box(leg,pants,0,-.066,0,.242,.289,.274,.069)
+  const knee=group(leg,0,-.165,0)
+  leg.userData.knee=knee
+  box(knee,pants,0,-.048,0,.232,.21,.26,.057)
+  box(knee,shoes,0,-.214,.043,.264,.204,.365,.075)
+  box(knee,0xeab677,0,-.294,.042,.269,.062,.37,.03)
+  const arm=group(g,i*.373,.989,0)
+  arms.push(arm)
+  // A soft shoulder seam, tapered sleeve and a short, forward-bent wrist.
+  const sleeve=shape('tailoredSleeve',()=>{
+   const geometry=new RoundedBoxGeometry(.204,.43,.242,3,.082),v=geometry.attributes.position
+   for(let j=0;j<v.count;j++){
+    const t=(.215-v.getY(j))/.43
+    v.setXYZ(j,v.getX(j)*(1-.2*t),v.getY(j),v.getZ(j)*(1-.23*t)+.073*t*t)
+   }
+   geometry.computeVertexNormals()
+   return geometry
+  })
+  mesh(arm,sleeve,coat,0,-.13,-.024,1,1,1)
+  box(arm,cream,0,-.32,.042,.168,.053,.182,.024).rotation.x=-.24
+  box(arm,skin,0,-.408,.064,.157,.172,.178,.071).rotation.x=-.22
+  arm.rotation.z=i*.069
  }
  if(s.glasses)line(head,dark,[[-.06,-.071,.606],[0,-.049,.615],[.06,-.071,.606]],.014)
  if(!s.mouth)line(head,dark,[[-.068,-.19,.562],[0,-.224,.552],[.068,-.19,.562]])
@@ -96,22 +113,29 @@ export function makeAvatar(p,{scene,group,shadow,box,ball,cyl,mesh,label,self}){
   cyl(head,hat,0,.59,.07,.259,.139)
   for(let j=0;j<6;j++){let x=.205*Math.cos(j*pi/3),z=.07+.205*Math.sin(j*pi/3);mesh(head,shape('tip',()=>new T.ConeGeometry(.118,.19,12)),hat,x,.726,z,1,1,1);ball(head,gold,x,.82,z,.029)}
  }
- box(g,coat,0,.804,0,.79,.732,.591,.234)
+ box(g,coat,0,.804,0,.732,.732,.558,.172)
  cyl(g,cream,0,1.116,0,.348,.115)
- if(s.outfit===1)for(let j=0;j<3;j++)box(g,cream,0,.64+j*.137,0,.795,.055,.6,.027)
+ if(s.outfit===1){
+  const stripe=shape('knitBand',()=>{
+   const band=new RoundedBoxGeometry(.738,.5,.564,3,.172)
+   band.scale(1,.108,1)
+   return band
+  })
+  for(let j=0;j<3;j++)mesh(g,stripe,cream,0,.647+j*.137,0,1,1,1)
+ }
  if(s.outfit===2){
-  box(g,pants,0,.692,.023,.736,.451,.59,.145)
+  box(g,pants,0,.692,.023,.695,.451,.559,.14)
   for(let i of [-1,1]){box(g,pants,i*.202,.976,.268,.084,.313,.097,.03);ball(g,gold,i*.202,.874,.325,.035)}
-  box(g,cream,0,.724,.32,.22,.116,.031,.015)
+  box(g,cream,0,.724,.304,.22,.116,.031,.015)
  }
  if(s.outfit===3){
-  for(let i of [-1,1])box(g,cream,i*.108,1.013,.28,.085,.339,.041,.018).rotation.z=-i*.79
-  for(let j=0;j<3;j++)ball(g,gold,0,.592+j*.124,.303,.033)
+  for(let i of [-1,1])box(g,cream,i*.108,1.013,.271,.085,.339,.041,.018).rotation.z=-i*.79
+  for(let j=0;j<3;j++)ball(g,gold,0,.592+j*.124,.284,.033)
  }
- if(s.outfit===4){mesh(g,shape('skirt',()=>new T.CylinderGeometry(.35,.519,.405,32)),coat,0,.55,0,1,1,.84);cyl(g,cream,0,.768,0,.397,.06)}
+ if(s.outfit===4){mesh(g,shape('skirt',()=>new T.CylinderGeometry(.335,.479,.405,32)),coat,0,.55,0,1,1,.84);cyl(g,cream,0,.768,0,.374,.06)}
  if(s.outfit===5){ball(g,coat,0,1.045,-.237,.457,.236,.378);box(g,coat,0,.65,.304,.41,.18,.076,.037);for(let i of [-1,1])cyl(g,cream,i*.106,.973,.311,.014,.208)}
  if(s.bag===1){
-  box(g,0x92552e,0,.829,.32,.068,.845,.041,.02).rotation.z=.82
+  box(g,0x92552e,0,.829,.304,.068,.845,.041,.02).rotation.z=.82
   box(g,item,.256,.623,.349,.36,.27,.16,.073)
   box(g,item,.256,.674,.394,.358,.157,.117,.055)
   ball(g,cream,.256,.641,.457,.035)

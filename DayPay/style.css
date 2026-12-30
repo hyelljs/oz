@@ -1,0 +1,78 @@
+:root {
+  /* [제안] 기본 표면과 정보 */
+  --dp-bg: #F4F6F9;
+  --dp-surface: #FFFFFF;
+  --dp-text: #172333;
+  --dp-muted: #526174;
+  --dp-line: #DDE3EB;
+  --dp-control-line: #778598;
+  --dp-action: #1856C9;
+  --dp-action-pressed: #103F99;
+  --dp-action-soft: #EAF1FF;
+  --dp-on-action: #FFFFFF;
+  --dp-focus: #103F99;
+  --dp-disabled-bg: #E7ECF2;
+  --dp-disabled-text: #546174;
+  --dp-scrim: #101D3366;
+  /* [제안] 상태 전경과 대응 배경 */
+  --dp-progress: #1856C9;
+  --dp-progress-bg: #EAF1FF;
+  --dp-success: #08704C;
+  --dp-success-bg: #E7F7F0;
+  --dp-warning: #884900;
+  --dp-warning-bg: #FFF4DB;
+  --dp-error: #B42332;
+  --dp-error-bg: #FFF0F1;
+  --dp-code-ink: #000000;
+  --dp-code-paper: #FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e6edf7;color:var(--dp-text);font:16px/1.5 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+main{max-width:496px;min-height:100dvh;margin:auto;background:var(--dp-bg);padding:16px clamp(14px,5vw,24px) 104px;box-shadow:0 0 60px #1b387416}
+header,.row,nav,.grid,.pair{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:52px;margin-bottom:16px;font-size:19px;font-weight:750;justify-content:flex-start}
+.logo{font:bold italic 26px Arial;letter-spacing:-1.4px;color:var(--dp-action)}
+small,p{color:var(--dp-muted);font-size:14px;display:block;font-weight:400}
+small{margin-top:4px}
+.tag{margin-left:auto;color:#2454a1;background:#e0ebff;padding:5px 10px;border-radius:30px;font-size:12px}
+section,.card{background:white;border-radius:22px;padding:20px;margin:14px 0}
+.wallet{background:linear-gradient(127deg,#184bc1,#2265e6);color:white;box-shadow:0 9px 22px #174dba22;padding:23px 18px 18px}
+.wallet small{color:#e2efff;margin:0}
+strong{display:block;font-size:clamp(24px,7vw,32px);letter-spacing:-.045em;overflow-wrap:anywhere}
+h2{font-size:19px;margin:0}
+h1{font-size:25px;line-height:1.36;margin:15px 0}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer;background:none;border:none;font-weight:650;min-height:46px;padding:0}
+button:active{opacity:.72}
+button:disabled{background:#dee3ea;color:#606d7d;cursor:default}
+button:focus-visible{outline:3px solid #e9a228}
+svg{width:24px;height:24px;vertical-align:middle}
+.grid>*{flex:1}
+.wallet .grid{margin-top:24px}
+.wallet .grid button,.soft,.primary{border-radius:15px;background:var(--dp-action-soft);color:var(--dp-action);padding:13px 8px;width:100%;font-weight:bold}
+.wallet .grid button{background:white;color:#122f62;padding:18px 0}
+.wallet svg,nav svg{display:block;margin:0 auto 6px;color:var(--dp-action)}
+.wallet svg{width:30px;height:30px;margin-bottom:10px}
+.pill{border-radius:24px;background:#ffffff26;padding:0 14px;flex-shrink:0;font-size:14px}
+.primary{background:var(--dp-action);color:white;margin:12px 0}
+.text,.blue{color:var(--dp-action)}
+.text{font-size:14px}
+.line,.pair{width:100%;padding:17px 0;text-align:left;border-bottom:1px solid #edf0f5}
+.line:last-child,.pair:last-child{border:0}
+.line b,.pair b{text-align:right;flex-shrink:0}
+.pair{color:var(--dp-muted);font-size:15px}
+.pair b{color:var(--dp-text)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,496px);background:white;padding:11px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e7ecf4}
+nav button{flex:1;color:#627085;font-size:13px}
+nav svg{color:inherit;margin-bottom:3px}
+nav [aria-current]{color:var(--dp-action)}
+input,select{padding:12px;border:1px solid #cad4e2;border-radius:12px;background:white;width:100%}
+input{font-size:24px;font-weight:bold;margin:10px 0}
+.center{text-align:center;padding:32px 14px}
+.center svg#bars{display:block;width:90%;height:76px;margin:auto}
+#qr svg{width:min(100%,230px);height:auto}
+.status{display:grid;place-items:center;margin:0 auto 18px;background:#e3efff;width:64px;height:64px;border-radius:50%;font-size:32px;color:#1954cd}
+.warn{color:#ac4216;background:#fff1df;padding:14px;border-radius:14px}
+video{background:#152539;width:100%;border-radius:16px;aspect-ratio:1.4;object-fit:cover;margin:10px 0}
+[hidden]{display:none}
+.back{width:44px;margin-left:-10px}

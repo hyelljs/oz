@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DayPay 연습 매장</title><link rel="stylesheet" href="style.css">
+<main><h1>연습용 매장 QR</h1><p>다른 기기에서 DayPay의 매장 QR 스캔을 열고 원하는 주문을 비춰 주세요.</p></main>
+<script src="vendor/qrcode.js"></script>
+<script>
+;['오후커피 · 4,500원','동네마트 · 45,000원','한빛서점 · 12,000원 (승인 보류)','오후커피 · 만료된 주문'].forEach((label,i)=>{
+ const q=qrcode(0,'M')
+ q.addData('DAYPAY-DEMO:'+i);q.make()
+ document.querySelector('main').insertAdjacentHTML('beforeend','<section class="center"><h2>'+label+'</h2>'+q.createImgTag(6,24)+'</section>')
+})
+</script></html>

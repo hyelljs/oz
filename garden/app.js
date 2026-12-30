@@ -1,3 +1,13 @@
+import {serverURL} from './server-config.js?v=pages1'
+const onPages=location.hostname.endsWith('.github.io')
+let backend=location.origin
+if(onPages){
+ backend=null
+ try{
+  const configured=new URL(serverURL.trim())
+  if(configured.protocol==='https:'&&!configured.hostname.endsWith('.github.io')&&!configured.username&&!configured.password)backend=configured.origin
+ }catch{}
+}
 import {pairUI} from './pair.js'
 import * as T from './three.module.min.js'
 import {RoundedBoxGeometry} from './rounded.js'
@@ -210,6 +220,7 @@ function join(r){
  target=null;close()
  if(!online){
   pending=false
+  if(r!==0&&r!==16&&!backend)return explainServer()
   if(r!==0&&r!==16)return toast('서버에 연결되면 착석할 수 있어요')
   const local=mine()
   Object.assign(local,{room:r,x:0,z:-13.5})
@@ -242,7 +253,11 @@ function disconnected(){
  clearTimeout(reconnectTimer)
  reconnectTimer=setTimeout(connect,Math.min(12000,1500*2**Math.min(failures++,3)))
 }
+function explainServer(){
+ openPanel('server','서버 연결 안내','<p>현재는 혼자 둘러볼 수 있어요. 함께 앉거나 대화하려면 말씀뜰 서버가 필요해요.</p><p>사이트 관리자는 Node.js 서버를 배포하고 garden/server-config.js에 HTTPS 주소를 입력해 주세요.</p>')
+}
 function retry(){
+ if(!backend)return explainServer()
  if(online||socket?.readyState===0)return
  clearTimeout(reconnectTimer);failures=0;connect()
 }
@@ -266,7 +281,7 @@ function httpChannel(){
    if(channel.readyState===3)return
    channel.readyState=3;clearTimeout(timer)
    window.removeEventListener('pagehide',leave)
-   if(key)fetch('./sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,events:[],leave:true}),keepalive:true}).catch(()=>{})
+   if(key)fetch(backend+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,events:[],leave:true}),keepalive:true}).catch(()=>{})
    channel.onclose?.()
   }
  }
@@ -277,7 +292,7 @@ function httpChannel(){
   inFlight=true
   const abort=new AbortController(),deadline=setTimeout(()=>abort.abort(),4500)
   try{
-   const response=await fetch('./sync',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,events:events.splice(0,32)}),signal:abort.signal})
+   const response=await fetch(backend+'/sync',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,events:events.splice(0,32)}),signal:abort.signal})
    if(!response.ok)throw Error('HTTP '+response.status)
    const batch=await response.json()
    if(channel.readyState===3)return
@@ -293,12 +308,19 @@ function httpChannel(){
 }
 function connect(useHttp=new URLSearchParams(location.search).get('mode')==='http'){
  clearTimeout(reconnectTimer)
- $('#count').textContent='접속 중'
+ if(!backend){
+  $('#count').textContent='서버 미설정'
+  $('#status').classList.add('full')
+  indicator.style.cursor='pointer'
+  indicator.title='서버 연결 안내'
+  return
+ }
+ $('#count').textContent=failures>1?'서버 확인 중':'접속 중'
  indicator.style.cursor='default'
  let assigned,link
  try{
-  const url=new URL('./',location.href)
-  url.protocol=location.protocol==='https:'?'wss:':'ws:'
+  const url=new URL('/',backend)
+  url.protocol=url.protocol==='https:'?'wss:':'ws:'
   link=useHttp?httpChannel():new WebSocket(url.href)
  }catch{return useHttp?disconnected():connect(true)}
  socket=link
@@ -473,8 +495,9 @@ $('#profile').onclick=()=>{
  $('#save').onclick=()=>{let name=$('#nick').value.trim(),role=$('#role').value;if(!name)return toast('이름을 입력해 주세요');sessionStorage.name=name;sessionStorage.role=role;send({name,role});close()}
 }
 $('#invite').onclick=()=>{
- let link=['localhost','127.0.0.1'].includes(location.hostname)?links[0]||location.origin:location.origin
- openPanel('invite','서재에 초대하기','<p>같은 와이파이에서 아래 주소로 접속해 주세요. 로그인 없이 입장할 수 있어요.</p><input readonly id=url><button class=green id=copy>주소 복사</button><p>함께 공부하려면 같은 번호의 책상을 선택하세요. 다른 기기에서 카메라와 마이크를 쓰려면 신뢰할 수 있는 HTTPS 주소가 필요합니다.</p>')
+ if(!backend)return explainServer()
+ let link=onPages?new URL('./',location.href).href:['localhost','127.0.0.1'].includes(location.hostname)?links[0]||location.origin:location.origin
+ openPanel('invite','서재에 초대하기','<p>아래 주소로 접속해 주세요. 로그인 없이 입장할 수 있어요.</p><input readonly id=url><button class=green id=copy>주소 복사</button><p>함께 공부하려면 같은 번호의 책상을 선택하세요. 통화는 기기 간 직접 연결을 지원하는 네트워크에서 이용할 수 있어요.</p>')
  $('#url').value=link;$('#copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(link)}catch{$('#url').select();ok=document.execCommand('copy')}toast(ok?'주소를 복사했어요':'선택한 주소를 복사해 주세요')}
 }
 function read(){

@@ -8,10 +8,10 @@
 @media(max-width:1160px){#hints{display:none}}
 @media(max-width:740px){body:not(.paired) nav button{min-width:15.3vw;padding:8px 1px;font-size:11px;white-space:nowrap}}
 @media(max-width:360px){body:not(.paired) nav button{font-size:10px}}
-</style><link rel=stylesheet href=pair.css>
+</style><link rel=stylesheet href=pair.css><link rel=stylesheet href="wardrobe.css?v=1">
 <canvas></canvas><div id=tags></div>
 <header><svg style="width:32px;height:34px" viewBox="0 0 36 36" fill="#317354"><path d="M2 14Q10 14 17 20V33Q9 28 2 28ZM34 14Q26 14 19 20V33Q27 28 34 28Z"/><path fill="#82ac5b" d="M18 17Q16 5 29 3Q29 13 18 17M16 16Q6 15 6 7Q16 7 16 16"/></svg><b>말씀뜰</b><i></i><span>3F</span><div id=where>일대일 서재</div></header>
-<div id=right><div class=pill><i class=dot id=status></i><div id=count>연결 중</div></div><button id=invite data-icon=invite><span>초대하기</span></button><button id=profile data-icon=user aria-label="내 이름과 역할"></button></div>
+<div id=right><div class=pill><i class=dot id=status></i><div id=count>연결 중</div></div><button id=invite data-icon=invite><span>초대하기</span></button><button id=profile data-icon=user aria-label="내 캐릭터 꾸미기"><span>내 캐릭터</span></button></div>
 <button id=leave hidden>자리에서 일어나기</button><div id=notice hidden></div>
 <div id=hints class=pill data-icon=mouse>클릭 이동　·　드래그로 360° 회전</div>
 <nav><button id=map data-icon=map>좌석 찾기</button><button id=quickMeeting data-icon=door>모임실</button><button id=book data-icon=book>말씀 읽기</button><button id=note data-icon=note>소감 노트</button><button id=chat data-icon=chat>채팅</button><button id=help data-icon=help>이용 안내</button></nav>
@@ -29,4 +29,4 @@
 <form id=message><input maxlength=300 placeholder="둘만의 메시지" autocomplete=off aria-label="일대일 메시지"><button class=green>전송</button></form>
 </div>
 <aside hidden><button id=close data-icon=close aria-label="닫기"></button><h2></h2><section></section></aside>
-<script type=module src="app.js?v=pages1"></script></html>
+<script type=module src="app.js?v=closet1"></script></html>

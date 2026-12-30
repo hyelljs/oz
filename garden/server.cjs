@@ -28,7 +28,7 @@ server.on('request',(req,res)=>{
   return poll(req,res)
  }
  const f=url==='/'?'index.html':url.slice(1)
- if(!['index.html','app.js','server-config.js','pair.js','pair.css','three.module.min.js','rounded.js'].includes(f))return res.writeHead(404).end()
+ if(!['index.html','app.js','server-config.js','wardrobe.js','wardrobe.css','pair.js','pair.css','three.module.min.js','rounded.js'].includes(f))return res.writeHead(404).end()
  res.setHeader('Content-Type',(f.endsWith('css')?'text/css':f.endsWith('js')?'text/javascript':'text/html')+'; charset=utf-8')
  fs.createReadStream(__dirname+'/'+f).pipe(res)
 })
@@ -100,6 +100,16 @@ sockets.on('connection',(s,req)=>{
  if(!permitted(req))return s.close()
  s.host=req.headers.host;attach(s)
 })
+function validateStyle(data){
+ const style={}
+ for(const [key,max] of Object.entries({hair:6,face:4,mouth:3,cheeks:2,outfit:5,hat:6,glasses:2,bag:3})){
+  if(Number.isInteger(data[key])&&data[key]>=0&&data[key]<=max)style[key]=data[key]
+ }
+ for(const key of ['skin','hairColor','eyes','top','bottom','shoes','accent','item']){
+  if(typeof data[key]==='string'&&/^#[a-f0-9]{6}$/i.test(data[key]))style[key]=data[key]
+ }
+ return style
+}
 function attach(s){
  const id=++counter,p={id,name:['새봄','하늘','이슬','가온','다온','여울'][id%6]+id,role:'양',x:0,z:8,a:0,room:0}
  clients.set(s,p)
@@ -116,7 +126,7 @@ function attach(s){
  for(const [c,q] of clients)if(q!==p&&q.room===p.room&&q.pair===p.pair)send(c,{signal:d.signal,pair:p.pair})
  return
  }
- if(d.name&&typeof d.name==='string'){p.name=d.name.trim().slice(0,10)||p.name;p.role=d.role==='목자'?'목자':'양'}
+ if(d.name&&typeof d.name==='string'){p.name=d.name.trim().slice(0,10)||p.name;p.role=d.role==='목자'?'목자':'양';if(d.style&&typeof d.style==='object')p.style=validateStyle(d.style)}
  else if(!d.msg&&Number.isInteger(d.room)&&d.room>=0&&d.room<=16){
  let r=d.room
  if(r===p.room)return

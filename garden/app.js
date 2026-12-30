@@ -1,3 +1,4 @@
+import {makeAvatar,dresser} from './wardrobe.js?v=1'
 import {serverURL} from './server-config.js?v=pages1'
 const onPages=location.hostname.endsWith('.github.io')
 let backend=location.origin
@@ -158,46 +159,14 @@ let batches=new Map()
 world.traverse(m=>{if(m.isMesh&&!m.material.transparent){let key=m.geometry.id+'-'+m.material.id+'-'+m.castShadow;if(!batches.has(key))batches.set(key,[]);batches.get(key).push(m)}})
 for(let a of batches.values())if(a.length>1){let m=new T.InstancedMesh(a[0].geometry,a[0].material,a.length);m.castShadow=a[0].castShadow;m.receiveShadow=true;a.forEach((v,i)=>{m.setMatrixAt(i,v.matrixWorld);v.removeFromParent()});scene.add(m)}
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
-function avatar(p){
- let root=group(scene),g=group(root),head=group(g,0,1.77,0),skin=0xffd2ae,hair=0x543329,coat=p.role==='목자'?0x6596ba:0x468e68
- // The crown-to-chin height equals the chin-to-sole height, excluding the hat.
- head.scale.set(1.19,1.19,1.12)
- shadow(root,0,.065,0,1.8,1.18)
- ball(head,hair,0,.025,-.045,.585,.565,.54)
- ball(head,skin,0,-.06,.097,.532,.473,.486)
- let legs=[],arms=[]
- for(let i of [-1,1]){
- ball(head,dark,i*.207,-.082,.551,.056,.078,.032)
- ball(head,0xffffff,i*.207-.014,-.057,.581,.016)
- ball(head,0xfd9988,i*.327,-.177,.46,.091,.048,.032).rotation.y=i*.62
- ball(head,hair,i*.475,.09,.222,.109,.249,.147)
- ball(head,hair,i*.251,.298,.381,.267,.139,.162).rotation.z=-i*.52
- let leg=group(g,i*.183,.485,0);legs.push(leg)
- ball(leg,0x775039,0,-.115,0,.174,.223,.174)
- box(leg,cream,0,-.335,.043,.339,.28,.45,.132)
- box(leg,0xeab677,0,-.43,.044,.34,.082,.44,.041)
- let arm=group(g,i*.36,1.016,0);arms.push(arm)
- ball(arm,coat,0,-.159,0,.154,.253,.17)
- cyl(arm,0xffedcb,0,-.319,0,.133,.071)
- ball(arm,skin,0,-.399,.012,.127,.136,.124)
- }
- ball(head,hair,-.055,.297,.433,.18,.158,.146).rotation.z=.5
- let lip=new T.CatmullRomCurve3([new V(-.068,-.19,.562),new V(0,-.224,.552),new V(.068,-.19,.562)])
- mesh(head,new T.TubeGeometry(lip,10,.013,6),dark,0,0,0,1,1,1)
- if(p.role==='양'){
- for(let i=-3;i<=3;i++)ball(head,cream,i*.156,.505-i*i*.022,.083,.2,.192,.343)
- for(let i of [-1,1]){ball(head,cream,i*.557,.205,0,.151,.234,.26);ball(head,cream,i*.693,.174,.07,.119,.22,.122).rotation.z=i*.68;ball(head,0xf3bca5,i*.702,.163,.148,.071,.157,.06).rotation.z=i*.68}
- }else{ball(head,0x396552,0,.418,0,.586,.255,.515);ball(head,0x396552,0,.693,0,.075)}
- box(g,coat,0,.804,0,.79,.732,.591,.234)
- cyl(g,cream,0,1.116,0,.348,.115)
- box(g,0x92552e,0,.829,.295,.068,.845,.041,.02).rotation.z=.82
- box(g,0xda8c3e,.256,.623,.32,.36,.27,.16,.073)
- box(g,0xf2b65e,.256,.674,.357,.358,.157,.117,.055)
- ball(g,cream,.256,.641,.42,.035)
- root.traverse(o=>{if(o.isMesh)o.castShadow=false})
- let tag=label(new V(),' ',null,p.id===me?'self':'peer')
- return {root,g,legs,arms,tag,role:p.role}
-}
+const parts={group,shadow,box,ball,cyl,mesh}
+function avatar(p){return makeAvatar(p,{...parts,scene,label,self:p.id===me})}
+let profile
+try{
+ const saved=JSON.parse(localStorage.getItem('oz.garden.avatar.v1'))
+ if(saved?.name&&saved.style)profile=saved
+ else if(sessionStorage.name)profile={name:sessionStorage.name,role:sessionStorage.role}
+}catch{}
 let online=false,pending=false,me=0,socket,players=[],room=0,links=[],people=new Map(),pos=new V(0,0,8),a=0,yaw=0,zoom=1,pitch=.41,target,drag,keys={},panel='',msgs=[],timer,lastSend=0,dirty=false
 const mine=()=>players.find(p=>p.id===me),num=n=>String(n).padStart(2,'0'),count=r=>players.filter(p=>p.room===r).length
 function toast(t){$('#notice').textContent=t;$('#notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#notice').hidden=true,2900)}
@@ -235,7 +204,7 @@ function showLocal(){
  const last=mine()
  online=false
  me=0
- players=[{id:0,name:last?.name||'게스트',role:last?.role||'양',room}]
+ players=[{id:0,name:last?.name||'게스트',role:last?.role||'양',...profile,room}]
  renderRoster()
 }
 let reconnectTimer,failures=0
@@ -352,7 +321,7 @@ function connect(useHttp=new URLSearchParams(location.search).get('mode')==='htt
   clearTimeout(timeout);dirty=true;failures=0
   indicator.title=useHttp?'HTTP 연결됨':'실시간 연결됨' 
   $('#status').classList.remove('full')
-  try{if(sessionStorage.name)send({name:sessionStorage.name,role:sessionStorage.role})}catch{}
+  if(profile)send(profile)
  }
  if(first&&room===16&&p.room===0){
   send({room:16})
@@ -366,8 +335,8 @@ function connect(useHttp=new URLSearchParams(location.search).get('mode')==='htt
  }
 }
 function renderRoster(){
- for(let [id,v] of people)if(!players.some(p=>p.id===id&&p.role===v.role)){
- v.root.removeFromParent();v.tag.e.remove();labels.splice(labels.indexOf(v.tag),1);people.delete(id)}
+ for(let [id,v] of people)if(!players.some(p=>p.id===id&&p.role===v.role&&JSON.stringify(p.style)===v.key)){
+ v.dispose();v.tag.e.remove();labels.splice(labels.indexOf(v.tag),1);people.delete(id)}
  for(let q of players){
  if(!people.has(q.id))people.set(q.id,avatar(q))
  let v=people.get(q.id);v.tag.e.textContent=(q.id===me?'나 · ':'')+q.name+' · '+q.role
@@ -401,7 +370,7 @@ $('#plus').onclick=()=>scale(.86);$('#minus').onclick=()=>scale(1.16)
 $('#leave').onclick=()=>join(0)
 let goHome=false;$('#home').onclick=()=>{if(room){goHome=true;join(0)}else reset()}
 function reset(){pos.set(0,0,8);a=yaw=0;zoom=1;pitch=.41;target=null;dirty=true;close()}
-addEventListener('keydown',e=>{if(e.key==='Escape')close();if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){keys[e.code]=true;if(e.code==='KeyF')$('#center').click()}})
+addEventListener('keydown',e=>{if($('#closet')?.open)return;if(e.key==='Escape')close();if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){keys[e.code]=true;if(e.code==='KeyF')$('#center').click()}})
 addEventListener('keyup',e=>keys[e.code]=false);onblur=()=>keys={}
 function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
 onresize=resize;resize()
@@ -438,7 +407,7 @@ function animate(now){
  v.root.rotation.y=seat?(p.side===1?pi:0):self?a:p.a
  v.g.position.y=seat?.455:moving?.042*Math.abs(Math.sin(now*.012)):.012*Math.sin(now*.003)
  v.legs.forEach((l,i)=>{let swing=moving?Math.sin(now*.015+i*pi)*.64:0;l.rotation.x=seat?-1.4:swing;v.arms[i].rotation.x=seat?-1.06:-swing*.72;v.arms[i].rotation.z=(i?1:-1)*.17})
- v.tag.pos.copy(v.root.position);v.tag.pos.y=seat?3.36:2.95
+ v.tag.pos.copy(v.root.position);v.tag.pos.y=(seat?3.36:2.95)+(p.style?.hat===3?.39:p.style?.hair===5||[5,6].includes(p.style?.hat)?.21:0)
  }
  let t=desks[room],focus=t?new V(t.x,1.36,t.z):pos.clone().setY(1.51),dist=(t?6.1:5.65)*zoom
  let side=t&&innerWidth>820?368:0,bottom=t&&!side?Math.min(355,innerHeight*.43):0
@@ -488,12 +457,14 @@ function refreshMap(){
  $('#meeting').textContent=!online?'통유리 모임실 · 혼자 둘러보기 →':'통유리 모임실 · '+count(16)+'명 →'
 }
 $('#map').onclick=showMap
-$('#profile').onclick=()=>{
- if(!online)return toast('연결 후 이름과 역할을 변경할 수 있어요')
- openPanel('profile','내 캐릭터','<label>이름<input id=nick maxlength=10></label><label>역할<select id=role><option>양</option><option>목자</option></select></label><button id=save class=green>적용하기</button>')
- $('#nick').value=mine().name;$('#role').value=mine().role
- $('#save').onclick=()=>{let name=$('#nick').value.trim(),role=$('#role').value;if(!name)return toast('이름을 입력해 주세요');sessionStorage.name=name;sessionStorage.role=role;send({name,role});close()}
-}
+const customize=dresser({...parts,apply(data,saved){
+ profile=data
+ Object.assign(mine(),data)
+ renderRoster()
+ if(online)send(data)
+ toast(saved?'내 캐릭터를 저장했어요':'이 탭에만 적용했어요')
+}})
+$('#profile').onclick=()=>{close();keys={};target=null;customize(mine())}
 $('#invite').onclick=()=>{
  if(!backend)return explainServer()
  let link=onPages?new URL('./',location.href).href:['localhost','127.0.0.1'].includes(location.hostname)?links[0]||location.origin:location.origin
@@ -523,6 +494,6 @@ function chat(){
  log();let el=$('aside form input');el.focus();$('aside form').onsubmit=e=>{e.preventDefault();if(el.value.trim())send({msg:el.value});el.value=''}
 }
 $('#chat').onclick=chat
-$('#help').onclick=()=>openPanel('help','말씀뜰 이용 안내','<b>서재 둘러보기</b><p>바닥을 누르거나 방향키 또는 WASD로 걸어요. 화면을 드래그하거나 Q와 E로 360° 회전하세요. F로 내 캐릭터를 정면에서 보고 휠로 확대해 보세요. 집 버튼을 누르면 입구로 돌아가요.</p><b>함께 공부하기</b><p>오른쪽 위 사람 아이콘에서 이름과 역할을 정하세요. 책상이나 좌석 번호를 누르면 마주 앉아요. 말씀을 읽고 소감 노트에서 발표해 보세요.</p><b>모임실</b><p>하단 모임실 버튼이나 유리문, 간판을 누르세요. 중앙 통로 끝까지 걸어가도 입장할 수 있어요.</p><small>게스트 이름과 역할은 본인이 정합니다. 민감한 정보는 공유하지 마세요.</small>')
+$('#help').onclick=()=>openPanel('help','말씀뜰 이용 안내','<b>서재 둘러보기</b><p>바닥을 누르거나 방향키 또는 WASD로 걸어요. 화면을 드래그하거나 Q와 E로 360° 회전하세요. F로 내 캐릭터를 정면에서 보고 휠로 확대해 보세요. 집 버튼을 누르면 입구로 돌아가요.</p><b>함께 공부하기</b><p>오른쪽 위 내 캐릭터에서 이름, 역할과 모습을 정하세요. 캐릭터를 드래그하면 뒷모습도 볼 수 있어요. 책상이나 좌석 번호를 누르면 마주 앉아요. 말씀을 읽고 소감 노트에서 발표해 보세요.</p><b>모임실</b><p>하단 모임실 버튼이나 유리문, 간판을 누르세요. 중앙 통로 끝까지 걸어가도 입장할 수 있어요.</p><small>게스트 이름과 역할은 본인이 정합니다. 민감한 정보는 공유하지 마세요.</small>')
 
 connect()

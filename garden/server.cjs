@@ -3,12 +3,32 @@ const port=process.env.PORT||3873
 const tls=process.env.TLS_CERT&&process.env.TLS_KEY
 const server=tls?require('https').createServer({cert:fs.readFileSync(process.env.TLS_CERT),key:fs.readFileSync(process.env.TLS_KEY)}):http.createServer()
 const protocol=tls?'https://':'http://'
+const pagesOrigin=new URL(process.env.PAGES_ORIGIN||'https://hyelljs.github.io').origin
+function permitted(req){
+ const origin=req.headers.origin
+ return origin===pagesOrigin||origin==='https://'+req.headers.host||(!tls&&origin==='http://'+req.headers.host)
+}
 server.on('request',(req,res)=>{
  res.setHeader('Cache-Control','no-store')
  const url=req.url.split('?')[0]
- if(url==='/sync')return poll(req,res)
+ if(url==='/health'){
+  res.setHeader('Content-Type','application/json')
+  return res.end(JSON.stringify({service:'oz-garden',ok:true}))
+ }
+ if(url==='/sync'){
+  res.setHeader('Vary','Origin')
+  if(!permitted(req))return res.writeHead(403).end()
+  res.setHeader('Access-Control-Allow-Origin',req.headers.origin)
+  if(req.method==='OPTIONS'){
+   res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS')
+   res.setHeader('Access-Control-Allow-Headers','Content-Type')
+   res.setHeader('Access-Control-Max-Age','600')
+   return res.writeHead(204).end()
+  }
+  return poll(req,res)
+ }
  const f=url==='/'?'index.html':url.slice(1)
- if(!['index.html','app.js','pair.js','pair.css','three.module.min.js','rounded.js'].includes(f))return res.writeHead(404).end()
+ if(!['index.html','app.js','server-config.js','pair.js','pair.css','three.module.min.js','rounded.js'].includes(f))return res.writeHead(404).end()
  res.setHeader('Content-Type',(f.endsWith('css')?'text/css':f.endsWith('js')?'text/javascript':'text/html')+'; charset=utf-8')
  fs.createReadStream(__dirname+'/'+f).pipe(res)
 })
@@ -41,7 +61,7 @@ function poll(req,res){
  res.setHeader('Content-Type','application/json')
  const fail=code=>res.writeHead(code).end('{}')
  if(req.method!=='POST'||req.headers['content-type']?.split(';')[0]!=='application/json')return fail(405)
- if(req.headers['sec-fetch-site']==='cross-site')return fail(403)
+
  let raw=''
  req.setEncoding('utf8')
  req.on('data',chunk=>{if(raw.length<=131072)raw+=chunk})
@@ -54,7 +74,7 @@ function poll(req,res){
   if(!c){
    if(body.key||body.leave)return fail(410)
    c=new PollClient()
-   attach(c)
+   c.host=req.headers.host;attach(c)
   }
   c.last=Date.now()
   if(body.leave){c.terminate();return res.end('{}')}
@@ -77,13 +97,13 @@ function send(s,d){if(s.readyState===1)s.send(JSON.stringify(d))}
 function sync(){const players=[...clients.values()];for(const s of clients.keys())send(s,{players})}
 const clip=(x,m,M)=>Math.max(m,Math.min(M,x))
 sockets.on('connection',(s,req)=>{
- if(req.headers.origin!=='http://'+req.headers.host && req.headers.origin!=='https://'+req.headers.host)return s.close()
- attach(s)
+ if(!permitted(req))return s.close()
+ s.host=req.headers.host;attach(s)
 })
 function attach(s){
  const id=++counter,p={id,name:['새봄','하늘','이슬','가온','다온','여울'][id%6]+id,role:'양',x:0,z:8,a:0,room:0}
  clients.set(s,p)
- send(s,{id,links:Object.values(os.networkInterfaces()).flat().filter(x=>x.family==='IPv4'&&/^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(x.address)).map(x=>protocol+x.address+':'+port+'/')})
+ send(s,{id,links:!['localhost','127.0.0.1'].includes((s.host||'').split(':')[0])?[]:Object.values(os.networkInterfaces()).flat().filter(x=>x.family==='IPv4'&&/^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(x.address)).map(x=>protocol+x.address+':'+port+'/')})
  sync()
  s.on('error',()=>s.terminate())
  s.on('close',()=>{unpair(p);clients.delete(s);sync()})

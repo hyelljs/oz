@@ -1,0 +1,510 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DayPay · 모바일 화면 설계</title><link rel="stylesheet" href="style.css"><main>
+<div class="intro"><b>DayPay</b><small>모바일 화면 설계　 /　 27개 화면 및 상태</small></div><div class="group"><div class="heading"><b>01</b>홈 및 진입 상태</div>
+<article class="b" id="home"><h1><b>S01</b>홈<small>기본</small></h1><section class="screen">
+<header><i aria-hidden="true"></i>DayPay</header>
+<div class="wallet">
+<div class="line"><div>결제 가능 잔액<strong>42,500원</strong></div><button class="add">충전하기</button></div>
+<div class="choices">
+<button><span><i class="scan"></i>매장 QR</span>스캔하기</button>
+<button><span><i class="code"></i>내 코드</span>보여주기</button>
+</div></div>
+<div class="line monthly">이번 달 결제액<b>30,500원</b></div>
+<div class="history"><div class="line title"><h2>최근 이용 내역</h2><button>내역 전체 보기 <i></i></button></div>
+<ul><li class="line"><div>동네마트<small>12. 21.　·　결제 완료</small></div><b>18,500원</b></li><li class="line"><div>한빛서점<small>12. 20.　·　결제 완료</small></div><b>12,000원</b></li><li class="line"><div>페이머니 충전<small>12. 19.　·　충전 완료</small></div><b>+50,000원</b></li></ul></div>
+<nav aria-label="하단 메뉴"><button aria-current="page">홈</button><button>내역</button><button>전체</button></nav>
+</section></article>
+
+<article class="b" id="unavailable"><h1><b>S01-A</b>홈<small>잔액 조회 오류</small></h1><section class="screen errorhome"><header><i aria-hidden="true"></i>DayPay</header><div class="wallet"><i class="symbol error" aria-hidden="true"></i><h3>잔액을 불러오지 못했어요</h3><button class="cta">다시 조회</button></div><nav aria-label="하단 메뉴"><button aria-current="page">홈</button><button>내역</button><button>전체</button></nav></section></article>
+</div><div class="group"><div class="heading"><b>02</b>결제 방식 선택 및 현장 예외</div>
+<article class="b" id="scan"><h1><b>S02-A</b>매장 QR 스캔<small>기본</small></h1><section class="screen detail"><div class="bar"><i>‹</i>매장 QR 스캔</div><h3>매장 QR을 카메라에<br>비춰 주세요</h3><div class="camera"><i></i></div><p>사각형 안에 QR이 들어오도록 맞춰 주세요.</p><footer><button class="cta">내 코드 보여주기</button></footer></section></article>
+
+<article class="b" id="scan-denied"><h1><b>S02-A1</b>매장 QR 스캔<small>카메라 권한 거부</small></h1><section class="screen detail"><div class="bar"><i>‹</i>매장 QR 스캔</div><h3>카메라 권한이 필요해요</h3><p>매장 QR을 스캔하려면 카메라 접근을 허용해 주세요.</p><div class="camera locked"><i class="symbol error" aria-hidden="true"></i>카메라를 사용할 수 없어요<button class="cta">설정으로 이동</button></div><footer><button class="cta alt">내 코드 보여주기</button></footer></section></article>
+
+<article class="b" id="code-auth"><h1><b>S02-B0</b>내 코드 제시<small>사전 인증 시트</small></h1><section class="screen overlay"><header><i aria-hidden="true"></i>DayPay</header><div class="wallet"><div class="cash">결제 가능 잔액<strong>42,500원</strong></div></div><div class="shade"></div><div class="sheet"><h3>결제 코드 사용 인증</h3><p>내 코드를 표시하기 위해 본인 인증을 진행해 주세요.</p><div class="bio"><i></i>생체인증</div><button class="pin">결제 비밀번호 6자리 입력 ›</button><button class="cta alt">취소</button></div></section></article>
+
+<article class="b" id="code"><h1><b>S02-B</b>내 코드 제시<small>기본 (3분 유효)</small></h1><section class="screen detail"><div class="bar"><i>‹</i>내 코드</div><h3>이 코드를 직원에게<br>보여 주세요</h3><p class="timer">남은 시간  02:58</p><div class="codes" aria-label="결제 코드 예시"><div class="qr"><u></u><u></u><u></u><u></u><i></i><u></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><i></i><i></i><i></i><u></u><i></i><u></u><u></u><i></i><i></i><u></u><u></u><i></i><u></u><i></i><u></u><u></u><u></u><u></u><i></i><u></u><u></u><u></u><i></i><i></i><u></u><i></i><u></u><i></i><i></i><i></i><i></i><i></i><u></u><i></i><u></u><u></u><u></u><i></i><i></i><i></i><i></i><u></u><i></i><i></i><i></i><i></i><u></u><i></i><i></i><u></u><i></i><i></i><u></u><u></u><i></i><i></i><u></u><u></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><i></i><u></u><u></u><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u><i></i><u></u><i></i><u></u><u></u><i></i><i></i><u></u><u></u><i></i><i></i><u></u><i></i><u></u><u></u><u></u><u></u><u></u><i></i><u></u><i></i><i></i><i></i><u></u><i></i><i></i><u></u><u></u><u></u><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><i></i><u></u><u></u><i></i><i></i><i></i><i></i><i></i><u></u><i></i><i></i><i></i><u></u><i></i><u></u><i></i><u></u><u></u><u></u><u></u><u></u><u></u><i></i><u></u><u></u><i></i><u></u><u></u><i></i><i></i><i></i><u></u><i></i><i></i><i></i><u></u><u></u><i></i><u></u><u></u><i></i><i></i><u></u><i></i><i></i><i></i><u></u><u></u><i></i><i></i><i></i><i></i><u></u><i></i><u></u><i></i><u></u><i></i><i></i><i></i><i></i><u></u><i></i><i></i><u></u><i></i><i></i><u></u><i></i><u></u><i></i><i></i><u></u><u></u><u></u><u></u><u></u><i></i><i></i><u></u><i></i><u></u><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><i></i><i></i><i></i><u></u><i></i><i></i><u></u><u></u><u></u><i></i><i></i><u></u><u></u><i></i><u></u><i></i><i></i><u></u><i></i><i></i><i></i><u></u><i></i><i></i><u></u><i></i><u></u><u></u><i></i><u></u><i></i><u></u><i></i><i></i><u></u><i></i><u></u><u></u><i></i><u></u><i></i><i></i><i></i><u></u><i></i><u></u><i></i><i></i><i></i><u></u><i></i><u></u><u></u><u></u><i></i><i></i><u></u><u></u><u></u><i></i><i></i><u></u><u></u><u></u><u></u><i></i><i></i><u></u><u></u><i></i><u></u><u></u><i></i><u></u><u></u><i></i><i></i><u></u><u></u><i></i><u></u><u></u><i></i><u></u><i></i><i></i><u></u><u></u><u></u><i></i><u></u><i></i><i></i><u></u><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><i></i><i></i><u></u><i></i><u></u><i></i><i></i><i></i><u></u><i></i><i></i><i></i><u></u><i></i><u></u><u></u><u></u><u></u><u></u><u></u><i></i><i></i><i></i><u></u><u></u><i></i><i></i><i></i><u></u><i></i><i></i><i></i><i></i><i></i><u></u><i></i><u></u><u></u><u></u><i></i><i></i><u></u><u></u><i></i><i></i><i></i><i></i><u></u><u></u><i></i><u></u><u></u><u></u><u></u><i></i><i></i><u></u><u></u><u></u><u></u><i></i><u></u><u></u><u></u><u></u><i></i><u></u><u></u><i></i><u></u><u></u><u></u><i></i><i></i><u></u><i></i><u></u><u></u><u></u><u></u><i></i><i></i><u></u><u></u><i></i><i></i><i></i><u></u><u></u><i></i><u></u><u></u><i></i><i></i><i></i><i></i><u></u><u></u><i></i><u></u><u></u><i></i><u></u><u></u><u></u><i></i><u></u><i></i><i></i><i></i><u></u><i></i><u></u><i></i><i></i><u></u><u></u><i></i><u></u><u></u><u></u><i></i><u></u><u></u><i></i><u></u><u></u><u></u><u></u><i></i><i></i><u></u><u></u><i></i><u></u><i></i><u></u><u></u><u></u><i></i><u></u><u></u><i></i><i></i><u></u><u></u><i></i><u></u><u></u><u></u><i></i><i></i><u></u><u></u><i></i><u></u><u></u><u></u><u></u><i></i><i></i><i></i><u></u><u></u><u></u><i></i><i></i><i></i><u></u><i></i><i></i><u></u><i></i><u></u><i></i><i></i><i></i><u></u><u></u><i></i><u></u><i></i><i></i><i></i><u></u><u></u><u></u><i></i><i></i><i></i><i></i><u></u><i></i><u></u><u></u><i></i><u></u><i></i><u></u><i></i><u></u><u></u><i></i><i></i><u></u><u></u><i></i><i></i><i></i><u></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><i></i><u></u><i></i><i></i><i></i><u></u><i></i><i></i><i></i><u></u><i></i><u></u><i></i><i></i><u></u><u></u><i></i><i></i><u></u><i></i><u></u><u></u><u></u><i></i><u></u><u></u><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><i></i><u></u><u></u><u></u><i></i><i></i><u></u><i></i><u></u><u></u><i></i><i></i><i></i><u></u><i></i><i></i><u></u><i></i><u></u><i></i><i></i><i></i><i></i><u></u><i></i><i></i><i></i><i></i><u></u><i></i><i></i><i></i><i></i><u></u><u></u><i></i><i></i><i></i><i></i><u></u><u></u><i></i><u></u><i></i><i></i><i></i><b></b><b></b><b></b></div><div class="barcode"></div></div><dl><div><dt>결제 가능 잔액</dt><dd>42,500원</dd></div></dl><footer><button class="cta">매장 QR 스캔하기</button></footer></section></article>
+
+<article class="b" id="code-expired"><h1><b>S02-B1</b>내 코드 제시<small>유효 시간 만료</small></h1><section class="screen detail"><div class="bar"><i>‹</i>내 코드</div><h3>코드 유효 시간이<br>지났어요</h3><p class="timer">남은 시간  00:00</p><div class="codes expired"><i class="symbol clock" aria-hidden="true"></i>새로고침 후 다시 보여주세요<button class="cta">새로고침</button></div><dl><div><dt>결제 가능 잔액</dt><dd>42,500원</dd></div></dl><footer><button class="cta alt">매장 QR 스캔하기</button></footer></section></article>
+</div><div class="group"><div class="heading"><b>03</b>결제 확인, 잔액 부족 및 인증</div>
+<article class="b" id="confirm"><h1><b>S03</b>QR 결제 확인<small>잔액 충분</small></h1><section class="screen detail"><div class="bar"><i>‹</i>결제 확인</div><div class="cash">오후커피<strong>4,500원</strong></div><dl><div><dt>결제수단</dt><dd>페이머니</dd></div><div><dt>현재 잔액</dt><dd>42,500원</dd></div><div><dt>결제 후 잔액</dt><dd class="balance-after">38,000원</dd></div></dl><p>매장 이름과 결제 금액을 확인해 주세요.</p><footer><button class="cta">4,500원 결제하기</button></footer></section></article>
+
+<article class="b" id="short"><h1><b>S03-A</b>QR 결제 확인<small>잔액 부족</small></h1><section class="screen detail"><div class="bar"><i>‹</i>결제 확인</div><div class="cash">오후커피<strong>45,000원</strong></div><dl><div><dt>현재 잔액</dt><dd>42,500원</dd></div></dl><div class="alert"><i class="symbol error" aria-hidden="true"></i><div><b>2,500원</b>이 부족해요</div></div><footer><button class="cta">충전하기</button></footer></section></article>
+
+<article class="b" id="confirm-auth"><h1><b>S03-B</b>QR 결제 확인<small>결제 인증 시트</small></h1><section class="screen overlay"><div class="bar"><i>‹</i>결제 확인</div><div class="cash">오후커피<strong>4,500원</strong></div><div class="shade"></div><div class="sheet"><h3>결제 인증</h3><p>오후커피  ·  4,500원 결제를 승인합니다.</p><div class="bio"><i></i>생체인증</div><button class="pin">결제 비밀번호 6자리 입력 ›</button><button class="cta alt">취소</button></div></section></article>
+</div><div class="group"><div class="heading"><b>04</b>승인 처리, 결과 및 예외 복구</div>
+<article class="b" id="process"><h1><b>S04</b>승인 요청<small>처리 중</small></h1><section class="screen detail"><div class="bar">결제 진행 중</div><div class="waiting"><i class="symbol wait" aria-hidden="true"></i><h3>결제를 처리하고 있어요</h3><h2>오후커피  ·  4,500원</h2><p>결과가 나올 때까지 잠시 기다려 주세요.</p></div></section></article>
+
+<article class="b" id="pending"><h1><b>S04-A</b>승인 요청<small>결과 미확정</small></h1><section class="screen detail"><div class="bar">거래 상태</div><div class="cash">오후커피<strong>4,500원</strong></div><div class="notice"><i class="symbol clock" aria-hidden="true"></i><h2>결제 결과를 확인하고 있어요</h2><p>아직 승인 여부를 알 수 없어요.<br>다시 결제하기 전에 거래 상태를 확인해 주세요.</p></div><footer><button class="cta">거래 상태 확인</button></footer></section></article>
+
+<article class="b" id="pending-still"><h1><b>S04-A1</b>승인 요청<small>상태 조회 후 미확인 지속</small></h1><section class="screen detail"><div class="bar">거래 상태</div><div class="cash">오후커피<strong>4,500원</strong></div><div class="notice"><i class="symbol clock" aria-hidden="true"></i><h2>아직 최종 결과를 확인 중이에요</h2><p>잠시 후 이용 내역에서 다시 확인해 주세요.</p></div><footer><button class="cta alt">홈으로</button><button class="cta">이용 내역 보기</button></footer></section></article>
+
+<article class="b" id="failed"><h1><b>S04-B</b>승인 요청<small>실패 확정</small></h1><section class="screen detail"><div class="bar">결제 실패</div><div class="result"><i class="symbol error" aria-hidden="true"></i><h3>결제가 완료되지 않았어요</h3><strong>4,500원</strong></div><p>매장 QR의 유효 시간이 지났어요.<br>새 QR을 요청한 뒤 다시 스캔해 주세요.</p><footer><button class="cta">다시 스캔하기</button></footer></section></article>
+
+<article class="b" id="done"><h1><b>S05</b>결제 완료<small>완료</small></h1><section class="screen detail"><div class="bar">결제 결과</div><div class="result"><i class="symbol success" aria-hidden="true"></i><h3>결제가 완료됐어요</h3><strong>4,500원</strong></div><dl><div><dt>결제 매장</dt><dd>오후커피</dd></div><div><dt>결제 일시</dt><dd>12. 22.  10:30</dd></div><div><dt>남은 잔액</dt><dd>38,000원</dd></div></dl><footer><button class="cta alt">영수증 보기</button><button class="cta">홈으로</button></footer></section></article>
+
+<article class="b" id="after"><h1><b>S06</b>홈<small>결제 후 갱신</small></h1><section class="screen">
+<header><i aria-hidden="true"></i>DayPay</header>
+<div class="wallet">
+<div class="line"><div>결제 가능 잔액<strong>38,000원</strong></div><button class="add">충전하기</button></div>
+<div class="choices">
+<button><span><i class="scan"></i>매장 QR</span>스캔하기</button>
+<button><span><i class="code"></i>내 코드</span>보여주기</button>
+</div></div>
+<div class="line monthly">이번 달 결제액<b>35,000원</b></div>
+<div class="history"><div class="line title"><h2>최근 이용 내역</h2><button>내역 전체 보기 <i></i></button></div>
+<ul><li class="line"><div>오후커피<small>12. 22. 10:30 · 결제 완료</small></div><b class="">4,500원</b></li><li class="line"><div>동네마트<small>12. 21.  ·  결제 완료</small></div><b class="">18,500원</b></li><li class="line"><div>한빛서점<small>12. 20.  ·  결제 완료</small></div><b class="">12,000원</b></li></ul></div>
+<nav aria-label="하단 메뉴"><button aria-current="page">홈</button><button>내역</button><button>전체</button></nav>
+</section></article>
+</div><div class="group"><div class="heading"><b>05</b>충전, 예외 및 복귀 분기</div>
+<article class="b" id="charge"><h1><b>S09</b>충전 금액 입력<small>기본</small></h1><section class="screen detail"><div class="bar"><i>‹</i>페이머니 충전</div><div class="cash">충전할 금액<strong>10,000원</strong></div><div class="chips"><button>+1만원</button><button>+3만원</button><button>+5만원</button><button>+10만원</button></div><dl><div><dt>충전 계좌</dt><dd>연결 계좌  •• 1234</dd></div><div><dt>현재 잔액</dt><dd>42,500원</dd></div><div><dt>충전 후 잔액</dt><dd>52,500원</dd></div></dl><div class="pad">숫자 키패드 영역 (직접 입력)</div><footer><button class="cta">10,000원 충전하기</button></footer></section></article>
+
+<article class="b" id="charge-failed"><h1><b>S09-A</b>충전 금액 입력<small>충전 실패</small></h1><section class="screen detail"><div class="bar">충전 실패</div><div class="result"><i class="symbol error" aria-hidden="true"></i><h3>충전을 완료하지 못했어요</h3><strong>10,000원</strong></div><p>연결 계좌(•• 1234)의 잔액이 부족하거나<br>일시적인 통신 오류가 발생했어요.</p><footer><button class="cta">다시 시도</button></footer></section></article>
+
+<article class="b" id="charged"><h1><b>S10</b>충전 완료<small>일반 경로 (홈 복귀)</small></h1><section class="screen detail"><div class="bar">충전 결과</div><div class="result"><i class="symbol success" aria-hidden="true"></i><h3>충전이 완료됐어요</h3><strong>10,000원</strong></div><dl><div><dt>충전 후 잔액</dt><dd>52,500원</dd></div></dl><footer><button class="cta">홈으로</button></footer></section></article>
+
+<article class="b" id="charged-return"><h1><b>S10-A</b>충전 완료<small>잔액 부족 경로 (결제 복귀)</small></h1><section class="screen detail"><div class="bar">충전 결과</div><div class="result"><i class="symbol success" aria-hidden="true"></i><h3>충전이 완료됐어요</h3><strong>10,000원</strong></div><dl><div><dt>충전 후 잔액</dt><dd>52,500원</dd></div></dl><footer><button class="cta">결제로 돌아가기</button></footer></section></article>
+
+<article class="b" id="funded"><h1><b>S13</b>홈<small>충전 후 갱신</small></h1><section class="screen">
+<header><i aria-hidden="true"></i>DayPay</header>
+<div class="wallet">
+<div class="line"><div>결제 가능 잔액<strong>52,500원</strong></div><button class="add">충전하기</button></div>
+<div class="choices">
+<button><span><i class="scan"></i>매장 QR</span>스캔하기</button>
+<button><span><i class="code"></i>내 코드</span>보여주기</button>
+</div></div>
+<div class="line monthly">이번 달 결제액<b>30,500원</b></div>
+<div class="history"><div class="line title"><h2>최근 이용 내역</h2><button>내역 전체 보기 <i></i></button></div>
+<ul><li class="line"><div>페이머니 충전<small>12. 22.  ·  충전 완료</small></div><b class="credit">+10,000원</b></li><li class="line"><div>동네마트<small>12. 21.  ·  결제 완료</small></div><b class="">18,500원</b></li><li class="line"><div>한빛서점<small>12. 20.  ·  결제 완료</small></div><b class="">12,000원</b></li></ul></div>
+<nav aria-label="하단 메뉴"><button aria-current="page">홈</button><button>내역</button><button>전체</button></nav>
+</section></article>
+</div><div class="group"><div class="heading"><b>06</b>이용 내역, 거래 상세 및 전체 메뉴</div>
+<article class="b" id="history"><h1><b>S07</b>이용 내역<small>기본 (필터 포함)</small></h1><section class="screen detail"><div class="bar"><i>‹</i>이용 내역</div><div class="cash">이번 달 결제액<strong>35,000원</strong></div><div class="filters"><button>이번 달  ▾</button><button>모든 거래  ▾</button></div><ul><li class="line"><div>오후커피<small>12. 22. 10:30 · 결제 완료</small></div><b class="">4,500원</b></li><li class="line"><div>동네마트<small>12. 21.  ·  결제 완료</small></div><b class="">18,500원</b></li><li class="line"><div>한빛서점<small>12. 20.  ·  결제 취소</small></div><b class="">12,000원</b></li><li class="line"><div>페이머니 충전<small>12. 19.  ·  충전 완료</small></div><b class="credit">+50,000원</b></li></ul><nav aria-label="하단 메뉴"><button>홈</button><button aria-current="page">내역</button><button>전체</button></nav></section></article>
+
+<article class="b" id="receipt"><h1><b>S08</b>거래 상세<small>결제 완료 영수증</small></h1><section class="screen detail"><div class="bar"><i>‹</i>영수증</div><div class="cash">오후커피<strong>4,500원</strong></div><dl><div><dt>거래 상태</dt><dd>결제 완료</dd></div><div><dt>결제 일시</dt><dd>2026. 12. 22.  10:30</dd></div><div><dt>결제수단</dt><dd>페이머니</dd></div><div><dt>결제 후 잔액</dt><dd>38,000원</dd></div></dl><footer><button class="cta">이용 내역 보기</button></footer></section></article>
+
+<article class="b" id="receipt-canceled"><h1><b>S08-A</b>거래 상세<small>결제 취소 영수증</small></h1><section class="screen detail"><div class="bar"><i>‹</i>영수증</div><div class="cash">한빛서점<strong>12,000원</strong></div><dl><div><dt>거래 상태</dt><dd>결제 취소</dd></div><div><dt>취소 일시</dt><dd>2026. 12. 20.  18:15</dd></div><div><dt>결제수단</dt><dd>페이머니</dd></div><div><dt>취소 후 잔액</dt><dd>61,000원</dd></div></dl><footer><button class="cta">이용 내역 보기</button></footer></section></article>
+
+<article class="b" id="all"><h1><b>S11</b>전체 메뉴<small>기본</small></h1><section class="screen detail"><header>전체</header><ul><li class="line">페이머니 충전<em>›</em></li><li class="line">이용 내역<em>›</em></li><li class="line">결제수단 관리<em>›</em></li></ul><nav aria-label="하단 메뉴"><button>홈</button><button>내역</button><button aria-current="page">전체</button></nav></section></article>
+
+<article class="b" id="method"><h1><b>S12</b>결제수단 관리<small>기본</small></h1><section class="screen detail"><div class="bar"><i>‹</i>결제수단 관리</div><h2>기본 결제수단</h2><div class="method">페이머니</div><h2>충전 계좌</h2><dl><div><dt>연결 계좌</dt><dd>•• 1234</dd></div></dl><footer><button class="cta">계좌 변경</button></footer></section></article>
+
+<article class="b" id="method-change"><h1><b>S12-A</b>결제수단 관리<small>계좌 변경</small></h1><section class="screen detail"><div class="bar"><i>‹</i>계좌 변경</div><h2>은행 선택</h2><div class="field">은행을 선택해 주세요  ▾</div><h2>계좌번호</h2><div class="field">숫자만 입력해 주세요</div><p>본인 명의 계좌만 연결할 수 있으며, 등록 시 계좌 인증을 진행합니다.</p><footer><button class="cta">변경하기</button></footer></section></article>
+</div></main>
+<script>
+(() => {
+  // interaction.md의 상태 번호와 기존 프레임을 연결한다.
+  const ids = ['', 'home', 'scan', 'scan-denied', 'code-auth', 'code', 'code-expired',
+    'confirm', 'short', 'confirm-auth', 'process', 'pending', 'pending-still',
+    'failed', 'done', 'after', 'receipt', 'history', 'charge'];
+  const frames = ids.map(id => document.getElementById(id));
+  const duration = 180;
+  // 기존 시안의 샘플을 읽어 모든 단계에서 같은 숫자와 거래를 사용한다.
+  const read = (id, selector) => frames[id].querySelector(selector).textContent.trim();
+  const amount = text => Number(text.replace(/[^0-9]/g, ''));
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  const startBalance = amount(read(1, '.wallet strong'));
+  const startMonthly = amount(read(1, '.monthly b'));
+  const receiptTime = read(16, 'dl div:nth-child(2) dd');
+  const sample = {
+    merchant: frames[7].querySelector('.cash').firstChild.textContent.trim(),
+    method: read(7, 'dd'),
+    price: amount(read(7, '.cash strong')),
+    highPrice: amount(read(8, '.cash strong'))
+  };
+  const templates = frames.map((frame, id) => {
+    if (!frame) return;
+    const bind = (selector, event, label) => {
+      const el = frame.querySelector(selector);
+      el.dataset.event = event;
+      if (label) el.setAttribute('aria-label', label);
+      if (el.tagName !== 'BUTTON') {
+        el.setAttribute('role', 'button');
+        el.tabIndex = 0;
+      }
+    };
+    if (id === 1 || id === 15) {
+      // 홈 본문만 스크롤하고 하단 메뉴는 별도 영역에 유지한다.
+      const screen = frame.querySelector('.screen');
+      const body = document.createElement('div');
+      body.className = 'home-body';
+      body.append(...screen.querySelectorAll(':scope > :not(nav)'));
+      screen.prepend(body);
+      bind('.choices button:first-child', 'scan');
+      bind('.choices button:last-child', 'present');
+      if (id === 1) frame.querySelector('.history li:last-child b').classList.add('credit');
+    } else if (id === 4 || id === 9) {
+      // 독립된 인증 예시도 실제 홈과 같은 배경을 사용한다.
+      const background = frames[id === 4 ? 1 : 7].querySelector('.screen').cloneNode(true);
+      const sheet = frame.querySelector('.sheet');
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.setAttribute('aria-label', sheet.querySelector('h3').textContent);
+      for (const child of background.children) child.inert = true;
+      background.append(frame.querySelector('.shade'), sheet);
+      frame.querySelector('.screen').replaceWith(background);
+      bind('.bio', 'bio');
+      bind('.pin', 'pin');
+      bind('.sheet .alt', id === 4 ? 'home' : 'cancel-pay');
+      const summary = sheet.querySelector('p');
+      if (id === 9) {
+        const feedback = document.createElement('p');
+        feedback.className = 'payment-feedback auth-error';
+        feedback.setAttribute('role', 'status');
+        summary.after(feedback);
+      } else summary.setAttribute('role', 'status');
+    } else if (id >= 7) {
+      if (id === 7 || id === 8) {
+        bind('.bar i', 'rescan', '뒤로');
+        bind('footer button', id === 7 ? 'pay' : 'charge');
+      }
+      if (id === 11) bind('footer button', 'lookup');
+      if (id === 12) {
+        bind('footer .alt', 'pending-home');
+        bind('footer button:last-child', 'history');
+      }
+      if (id === 13) bind('footer button', 'rescan');
+      if (id === 14) {
+        bind('footer .alt', 'receipt');
+        bind('footer button:last-child', 'paid-home');
+      }
+      if (id >= 16) return frame.cloneNode(true);
+    } else {
+      if (id === 2) bind('.camera', 'recognize', '매장 QR 인식 예시');
+      bind('.bar i', 'home', '뒤로');
+      bind('footer button', id <= 3 ? 'present' : 'scan');
+      if (id === 3) bind('.locked button', 'settings');
+      if (id === 6) bind('.expired button', 'refresh');
+    }
+    frame.dataset.state = id;
+    return frame.cloneNode(true);
+  });
+
+  function connect(frame, initial) {
+    // 각 디자인 프레임은 독립된 시연이다. 다른 프레임에는 영향을 주지 않는다.
+    const tests = new URLSearchParams(location.search);
+    const state = {
+      stateId: initial,
+      cameraPermission: initial === 3 ? 'denied' : initial === 2 ? 'allowed' : 'unknown',
+      authStatus: initial === 4 ? 'pending' : [5,6].includes(initial) ? 'verified' : 'none',
+      remainingSeconds: 0,
+      balance: startBalance,
+      monthlyPayment: startMonthly,
+      recentTransactions: [...templates[1].querySelectorAll('.history li')],
+      order: null
+
+    };
+    let expiresAt = 0, timeout, generation = 0;
+    let opener;
+    // 한 프레임에서만 유지되는 거래. 같은 주문의 응답은 한 번만 반영한다.
+    let serial = 0;
+    // 예시 거래는 영수증 시각부터 주문마다 1분씩 진행한다.
+    const [year, month, day, hour, minute] = receiptTime.match(/\d+/g).map(Number);
+    const two = n => String(n).padStart(2, '0');
+    function prepare(price) {
+      const at = new Date(year, month - 1, day, hour, minute + serial);
+      const time = at.getFullYear() + '. ' + two(at.getMonth()+1) + '. ' + two(at.getDate()) +
+        '.  ' + two(at.getHours()) + ':' + two(at.getMinutes());
+      return {id: ++serial, ...sample, time: receiptTime, listTime: time, price, applied: false, approval: 'idle',
+              paymentAuth: 'none', authMethod: null, outcome: 'success'};
+    }
+    function settle(order) {
+      if (order !== state.order || order.applied ||
+          !['processing','pending'].includes(order.approval)) return;
+      order.approval = 'success';
+      order.applied = true;
+      state.balance -= order.price;
+      state.monthlyPayment += order.price;
+      recordTransaction(order);
+    }
+    // 같은 거래가 확정되면 기존 미확정 행을 그 자리에서 갱신한다.
+    function recordTransaction(order) {
+      const existing = state.recentTransactions.find(row => row.dataset.order === String(order.id));
+      const row = existing || templates[15].querySelector('li').cloneNode(true);
+      row.dataset.order = order.id;
+      row.querySelector('div').firstChild.textContent = order.merchant;
+      row.querySelector('b').textContent = won(order.price);
+      const pending = order.approval === 'pending';
+      row.classList.toggle('pending-row', pending);
+      const date = order.listTime.replace(/^\d{4}\.\s*/, '');
+      row.querySelector('small').textContent = date + ' · ' + (pending ? '결과 확인 중' : '결제 완료');
+      if (!existing) state.recentTransactions.unshift(row);
+    }
+    // 독립 프레임에서 바로 시작해도 해당 단계의 샘플을 복원한다.
+    if (initial >= 7 && initial <= 15) {
+      const order = state.order = prepare(initial === 8 ? sample.highPrice : sample.price);
+      if (initial === 9) order.paymentAuth = 'pending';
+      if (initial >= 10) {
+        order.paymentAuth = 'success';
+        order.approval = initial === 13 ? 'failed' : [11,12].includes(initial) ? 'pending' : 'processing';
+        if (order.approval === 'pending') recordTransaction(order);
+        if (initial >= 14) settle(order);
+      }
+    }
+    function populate(root, next) {
+      const order = state.order;
+      const set = (sel, value) => root.querySelector(sel).textContent = value;
+      const fields = [...root.querySelectorAll('dd')];
+      const values = (...list) => list.forEach((v,i) => fields[i].textContent = v);
+      if (next === 1 || next === 15) {
+        set('.wallet strong', won(state.balance));
+        set('.monthly b', won(state.monthlyPayment));
+        root.querySelector('ul').replaceChildren(...state.recentTransactions.slice(0,3).map(row => row.cloneNode(true)));
+        if (state.recentTransactions.some(row => row.classList.contains('pending-row'))) {
+          root.querySelector('.title button').dataset.event = 'history';
+          root.querySelector('nav button:nth-child(2)').dataset.event = 'history';
+        }
+      }
+      if (next === 5 || next === 6) set('dd', won(state.balance));
+      if (next === 17) {
+        set('.cash strong', won(state.monthlyPayment));
+        root.querySelector('ul').replaceChildren(...state.recentTransactions.map(row => row.cloneNode(true)));
+        return;
+      }
+      if (!order) return;
+      const price = won(order.price);
+      if ([7,8,11,12,16].includes(next)) {
+        root.querySelector('.cash').firstChild.textContent = order.merchant;
+        set('.cash strong', price);
+      }
+      if (next === 7) {
+        values(order.method, won(state.balance), won(state.balance - order.price));
+        set('footer button', price + ' 결제하기');
+      }
+      if (next === 8) {
+        values(won(state.balance));
+        set('.alert b', won(order.price - state.balance));
+      }
+      if (next === 10) set('.waiting h2', order.merchant + ' · ' + price);
+      if (next === 13 || next === 14) set('.result strong', price);
+      if (next === 14) values(order.merchant, order.time.replace(/^\d{4}\.\s*/, ''), won(state.balance));
+      if (next === 16) values('결제 완료', order.time, order.method, won(state.balance));
+      if (next === 18) {
+        const shortage = order.price - state.balance;
+        const topup = Math.ceil(shortage / 10000) * 10000;
+        const note = document.createElement('p');
+        note.className = 'topup-note';
+        note.textContent = topup === shortage
+          ? '부족한 ' + won(shortage) + '을 입력했어요. 충전은 1만 원 단위로 계산해요.'
+          : '부족한 ' + won(shortage) + '을 1만 원 단위로 올려 입력했어요.';
+        root.querySelector('.cash').append(note);
+        set('.cash strong', won(topup));
+        fields[1].textContent = won(state.balance);
+        fields[2].textContent = won(state.balance + topup);
+        set('footer button', won(topup) + ' 충전하기');
+      }
+    }
+    function approve(method) {
+      const order = state.order;
+      if (state.stateId !== 9 || order.approval !== 'idle') return;
+      order.authMethod = method;
+      order.paymentAuth = 'success';
+      order.approval = 'processing';
+      show(10);
+      const version = generation;
+      timeout = setTimeout(() => {
+        if (version !== generation || state.stateId !== 10 || state.order !== order) return;
+        if (order.outcome === 'pending' || order.outcome === 'failed') {
+          order.approval = order.outcome;
+          if (order.approval === 'pending') recordTransaction(order);
+          return show(order.outcome === 'pending' ? 11 : 13);
+        }
+        settle(order);
+        show(14);
+      }, 1800);
+    }
+    let sheetOrigin;
+    function openSheet(next = 4) {
+      sheetOrigin = state.stateId;
+      const screen = frame.querySelector('.screen');
+      opener = screen.querySelector(next === 9 ? '[data-event="pay"]' : '[data-event="present"]');
+      for (const child of screen.children) child.inert = true;
+      const source = templates[next];
+      screen.append(source.querySelector('.shade').cloneNode(true),
+                    source.querySelector('.sheet').cloneNode(true));
+      frame.querySelector('h1').replaceWith(source.querySelector('h1').cloneNode(true));
+      frame.dataset.state = state.stateId = next;
+      if (next === 9) {
+        state.order.paymentAuth = 'pending';
+        screen.querySelector('.sheet p').textContent =
+          state.order.merchant + ' · ' + won(state.order.price) + ' 결제를 승인합니다.';
+      } else state.authStatus = 'pending';
+      frame.querySelector('.bio').focus({preventScroll:true});
+      fitSheet();
+      screen.querySelector('.sheet').scrollIntoView({block:'nearest'});
+    }
+    function cancelPayment() {
+      Object.assign(state.order, {paymentAuth:'none', authMethod:null, outcome:'success'});
+      show(7);
+      frame.querySelector('[data-event="pay"]').focus({preventScroll:true});
+    }
+    function cancelSheet() {
+      // 4 → 1. 홈에서 시작했다면 원래 DOM과 포커스를 복원한다.
+      if (opener && opener.closest('.choices')) {
+        const screen = frame.querySelector('.screen');
+        screen.querySelector('.sheet').remove();
+        screen.querySelector('.shade').remove();
+        for (const child of screen.children) child.inert = false;
+        frame.querySelector('h1').replaceWith(templates[sheetOrigin].querySelector('h1').cloneNode(true));
+        frame.dataset.state = state.stateId = sheetOrigin;
+        state.authStatus = 'none';
+      } else {
+        show(1);
+      }
+      opener = null;
+      frame.querySelector('[data-event="present"]').focus({preventScroll:true});
+    }
+    function tick(version) {
+      if (version !== generation || state.stateId !== 5 || !expiresAt) return;
+      clearTimeout(timeout);
+      const ms = expiresAt - Date.now();
+      if (ms <= 0) return show(6);
+      const seconds = state.remainingSeconds = Math.ceil(ms / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      frame.querySelector('.timer').textContent =
+        '남은 시간  ' + pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
+      timeout = setTimeout(() => tick(version), ms - (seconds - 1) * 1000);
+    }
+    function show(next) {
+      clearTimeout(timeout);
+      generation++;
+      expiresAt = 0;
+      state.remainingSeconds = 0;
+      state.stateId = next;
+      state.authStatus = next === 4 ? 'pending' : [5,6].includes(next) ? 'verified' : 'none';
+      const copy = templates[next].cloneNode(true);
+      opener = null;
+      populate(copy, next);
+      frame.dataset.state = next;
+      const hadFocus = frame.contains(document.activeElement);
+      frame.replaceChildren(...copy.children);
+      if (next === 5) {
+        expiresAt = Date.now() + duration * 1000;
+        tick(generation);
+      }
+      const target = frame.querySelector(next === 4 ? '.bio' : 'h1');
+      if (next !== 4) target.tabIndex = -1;
+      if (next !== 6 || hadFocus) target.focus({preventScroll:true});
+      if (next === 18) {
+        frame.querySelector('.screen').scrollIntoView({block:'nearest'});
+      } else if (next !== 6 && next !== 1) {
+        frame.querySelector('footer')?.scrollIntoView({block:'nearest'});
+      }
+    }
+    function dispatch(event, simulateFailure, alt) {
+      const id = state.stateId;
+      if (event === 'home') return id === 4 ? cancelSheet() : show(state.monthlyPayment > startMonthly ? 15 : 1);
+      if (event === 'recognize' && id === 2 && state.cameraPermission === 'allowed') {
+        const high = simulateFailure || tests.get('qr') === 'short';
+        state.order = prepare(high ? sample.highPrice : sample.price);
+        return show(state.order.price <= state.balance ? 7 : 8);
+      }
+      if (event === 'rescan' && [7,8,13].includes(id)) {
+        state.order = null;
+        state.cameraPermission = 'allowed';
+        return show(2);
+      }
+      if (id === 8 && event === 'charge') return show(18);
+      if (id === 7 && event === 'pay' && state.order.approval === 'idle') {
+        if (state.order.price > state.balance) return show(8);
+        state.order.outcome = alt ? 'failed' : simulateFailure ? 'pending' : tests.get('approval');
+        return openSheet(9);
+      }
+      if (id === 9 && event === 'cancel-pay') return cancelPayment();
+      if (id === 11 && event === 'lookup') {
+        if (simulateFailure || tests.get('lookup') === 'pending') return show(12);
+        settle(state.order);
+        return show(14);
+      }
+      if (id === 12 && event === 'pending-home') return show(1);
+      if ([1,12,15].includes(id) && event === 'history') return show(17);
+      if (id === 14 && event === 'receipt') return show(16);
+      if (id === 14 && event === 'paid-home') return show(15);
+      if (event === 'present' && [1,2,3,15].includes(id)) return openSheet();
+      if (event === 'scan' || event === 'settings') {
+        const setting = event === 'settings';
+        const denied = simulateFailure || (setting ? tests.get('settings') === 'denied'
+          : state.cameraPermission === 'denied' ||
+            (state.cameraPermission === 'unknown' && tests.get('camera') === 'denied'));
+        state.cameraPermission = denied ? 'denied' : 'allowed';
+        if (setting && denied) {
+          const hint = frame.querySelector('.camera').previousElementSibling;
+          hint.setAttribute('role', 'status');
+          hint.classList.add('permission-note');
+          hint.textContent = '카메라 접근이 아직 꺼져 있어요. 설정에서 허용하거나 내 코드를 보여 주세요.';
+          return;
+        }
+        return show(denied ? 3 : 2);
+      }
+      if ((id === 4 || id === 9) && ['bio','pin'].includes(event)) {
+        // 기본값은 모의 성공. 테스트에서는 첫 실패 뒤 같은 수단으로 재시도할 수 있다.
+        if (simulateFailure || tests.get(event) === 'fail') {
+          if (id === 9) Object.assign(state.order, {paymentAuth:'failed', authMethod:event});
+          tests.delete(event);
+          if (id === 9) {
+            const sheet = frame.querySelector('.sheet');
+            const bioFailed = event === 'bio';
+            sheet.classList.toggle('prefer-pin', bioFailed);
+            sheet.querySelector('.payment-feedback').textContent = bioFailed
+              ? '생체인증을 할 수 없어요. 결제 비밀번호를 이용해 주세요.'
+              : '인증에 실패했어요. 다시 시도해 주세요.';
+            if (bioFailed) sheet.querySelector('.pin').focus({preventScroll:true});
+            return;
+          }
+          const message = frame.querySelector('.sheet p');
+          message.classList.add('auth-error');
+          message.textContent = event === 'bio' ? '생체인증을 할 수 없어요. 결제 비밀번호를 이용해 주세요.'
+            : '인증에 실패했어요. 다시 시도해 주세요.';
+          return;
+        }
+        return id === 9 ? approve(event) : show(5);
+      }
+      if (id === 6 && event === 'refresh' && state.authStatus === 'verified') show(5);
+    }
+    // Shift로 결제 인증 실패를 모의할 때 브라우저의 선택 영역 확장만 막는다.
+    frame.addEventListener('mousedown', e => {
+      if (state.stateId !== 9 || !e.shiftKey || e.button !== 0) return;
+      const control = e.target.closest('.sheet .bio, .sheet .pin');
+      if (!control) return;
+      e.preventDefault();
+      control.focus({preventScroll:true});
+    });
+    frame.addEventListener('click', e => {
+      const control = e.target.closest('[data-event]');
+      if (!control || !frame.contains(control) || control.closest('[inert]') || e.detail > 1) return;
+      dispatch(control.dataset.event, e.shiftKey, e.altKey);
+    });
+    frame.addEventListener('keydown', e => {
+      if ([4,9].includes(state.stateId) && e.key === 'Tab') {
+        const items = [...frame.querySelectorAll('.sheet [data-event]')];
+        const current = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(current + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+        return;
+      }
+      if (!e.target.matches('[data-event][role="button"]') ||
+          !['Enter',' '].includes(e.key)) return;
+      e.preventDefault();
+      if (!e.repeat) dispatch(e.target.dataset.event, e.shiftKey, e.altKey);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && expiresAt) tick(generation);
+    });
+  }
+  // 시트의 하단을 보이는 프레임 안에 둔다. 배경 레이아웃은 건드리지 않는다.
+  function fitSheet() {
+    const viewport = window.visualViewport;
+    const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
+    for (const sheet of document.querySelectorAll(':is([data-state="4"],[data-state="9"]) .sheet')) {
+      const bounds = sheet.parentElement.getBoundingClientRect();
+      const inset = Math.min(bounds.height - sheet.offsetHeight,
+        bounds.height + 38 - (viewport?.height || innerHeight), bounds.bottom - bottom);
+      sheet.style.bottom = Math.max(0, inset) + 'px';
+    }
+  }
+  window.addEventListener('resize', fitSheet);
+  window.addEventListener('scroll', fitSheet, {passive:true});
+  window.visualViewport?.addEventListener('resize', fitSheet);
+  fitSheet();
+  frames.forEach((frame, id) => { if (frame && id <= 15) connect(frame, id); });
+})();
+</script></html>
